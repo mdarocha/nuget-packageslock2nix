@@ -16,6 +16,11 @@
         pname = "example";
         version = "0.0.1";
         src = ./.;
+        # Match the SDK to the project's TargetFramework. The nixpkgs default SDK
+        # can move to a newer major version, which then can't restore the
+        # runtime and targeting packs of an older target framework offline.
+        dotnet-sdk = pkgs.dotnetCorePackages.sdk_10_0;
+        dotnet-runtime = pkgs.dotnetCorePackages.runtime_10_0;
         nugetDeps = nuget-packageslock2nix.lib {
           system = "x86_64-linux";
           name = "example";
@@ -31,7 +36,7 @@
       in
       pkgs.mkShell {
         buildInputs = [
-          pkgs.dotnetCorePackages.sdk_8_0
+          pkgs.dotnetCorePackages.sdk_10_0
         ];
       };
   };
