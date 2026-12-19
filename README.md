@@ -49,6 +49,21 @@ Then, use the `lib` output of this flake, passing the following variables:
 
 See the [`example`](./example) folder for an example of usage.
 
+### Matching the SDK to your target framework
+
+`buildDotnetModule` restores offline, using the runtime and targeting packs bundled in
+`dotnet-sdk.packages`. These only cover the framework version of that SDK. If your
+`TargetFramework` is older than the SDK (for example `net8.0` built with the default
+SDK from a nixpkgs that has moved to .NET 10), restore fails with errors like:
+
+```
+> error NU1102: Unable to find package Microsoft.NETCore.App.Ref with version (= 8.0.34)
+```
+
+Set `dotnet-sdk` and `dotnet-runtime` to the versions matching your project, for example
+`dotnet-sdk = pkgs.dotnetCorePackages.sdk_8_0;` and `dotnet-runtime = pkgs.dotnetCorePackages.runtime_8_0;`.
+The [`example`](./example) pins both for this reason.
+
 ### Filtering packages
 
 It may be necessary to filter out some packages from the list of dependencies.
