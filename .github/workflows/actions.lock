@@ -6,71 +6,77 @@ workflows:
     '.github/workflows/check.yml':
         - 'actions/checkout@v7.0.1'
         - 'determinatesystems/flake-checker-action@v14'
-        - 'mdarocha/nix-magic-setup@v2.2.0'
+        - 'mdarocha/nix-magic-setup@v2.3.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b':
-        ref: 'v31.11.3'
-        commit: 'sha1-75c75c31ebece974e48ebc36b4ad125bd97bd97b'
+    'cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d':
+        ref: 'v18.0.0'
+        commit: 'sha1-982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d'
+        owner_id: 36824654
+        repo_id: 211717886
+    'cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877':
+        ref: 'v32.1.0'
+        commit: 'sha1-382a9ed9481c7c1f94f68b72ef105b3417c73877'
         owner_id: 36824654
         repo_id: 212301524
-    'determinatesystems/determinate-nix-action@92957199488000b908fdad19f63711000965d8f3':
-        ref: 'v3.24.1'
-        commit: 'sha1-92957199488000b908fdad19f63711000965d8f3'
+    'determinatesystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f':
+        ref: 'v3.25.0'
+        commit: 'sha1-cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f'
         owner_id: 80991770
         repo_id: 983748827
         uses:
-            - 'determinatesystems/nix-installer-action@9383ce2bf08796b65508822f5982f49151badc4e'
+            - 'determinatesystems/nix-installer-action@c8249a3f7a40404c74628cf4686960563414c544'
     'determinatesystems/flake-checker-action@v14':
         ref: 'v14'
         commit: 'sha1-786422608c7bded2bbc9741ad9f91356842bf520'
         owner_id: 80991770
         repo_id: 649661078
-    'determinatesystems/nix-installer-action@9383ce2bf08796b65508822f5982f49151badc4e':
+    'determinatesystems/nix-installer-action@c8249a3f7a40404c74628cf4686960563414c544':
         ref: 'main'
-        commit: 'sha1-9383ce2bf08796b65508822f5982f49151badc4e'
+        commit: 'sha1-c8249a3f7a40404c74628cf4686960563414c544'
         owner_id: 80991770
         repo_id: 588678074
-    'mdarocha/hestia@0f8ce82806e107d3bcf24496ae8710b28d6029b7':
-        ref: 'v3.1.0-mdarocha.1'
-        commit: 'sha1-0f8ce82806e107d3bcf24496ae8710b28d6029b7'
-        owner_id: 11572618
-        repo_id: 1444258343
-    'mdarocha/nix-magic-setup@v2.2.0':
-        ref: 'v2.2.0'
-        commit: 'sha1-7e04084f2a08e106ba6096dcb0a71f0f1130fc23'
+    'mdarocha/nix-magic-setup@v2.3.0':
+        ref: 'v2.3.0'
+        commit: 'sha1-b3b6854dc8273948a74a05de2b7ecb6b845e8600'
         owner_id: 11572618
         repo_id: 1175197193
         uses:
-            - 'cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b'
-            - 'determinatesystems/determinate-nix-action@92957199488000b908fdad19f63711000965d8f3'
-            - 'mdarocha/hestia@0f8ce82806e107d3bcf24496ae8710b28d6029b7'
+            - 'cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d'
+            - 'cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877'
+            - 'determinatesystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f'
+            - 'mic92/hestia@3810628b712e04690a9b526954d6036ed3240410'
             - 'nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569'
-            - 'pytooling/actions@6d15804199dbbbc94f8c839f85eb6eeee82f3b7b'
-            - 'wimpysworld/nothing-but-nix@687c797a730352432950c707ab493fcc951818d7'
+            - 'pytooling/actions@5c6a1aec0bb5a0243ad0c6f98a8e1258c019e679'
+            - 'wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2'
+    'mic92/hestia@3810628b712e04690a9b526954d6036ed3240410':
+        ref: 'v3.2.0'
+        commit: 'sha1-3810628b712e04690a9b526954d6036ed3240410'
+        owner_id: 96200
+        repo_id: 1255744972
     'nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569':
         ref: 'v7.0.2'
         commit: 'sha1-7df957e333c1e5da7721f60227dbba6d06080569'
         owner_id: 33221035
         repo_id: 660071037
-    'pytooling/actions@6d15804199dbbbc94f8c839f85eb6eeee82f3b7b':
-        ref: 'v9.3.1'
-        commit: 'sha1-6d15804199dbbbc94f8c839f85eb6eeee82f3b7b'
+    'pytooling/actions@5c6a1aec0bb5a0243ad0c6f98a8e1258c019e679':
+        ref: 'v9.3.3'
+        commit: 'sha1-5c6a1aec0bb5a0243ad0c6f98a8e1258c019e679'
         owner_id: 93549182
         repo_id: 430520285
-    'srz-zumix/post-run-action@v3':
-        ref: 'v3'
+    'srz-zumix/post-run-action@42756f7452b9439d0365b7e087b2c364f54209c6':
+        ref: 'v3.0.2'
         commit: 'sha1-42756f7452b9439d0365b7e087b2c364f54209c6'
         owner_id: 1439172
         repo_id: 757239631
-    'wimpysworld/nothing-but-nix@687c797a730352432950c707ab493fcc951818d7':
-        ref: 'v10'
-        commit: 'sha1-687c797a730352432950c707ab493fcc951818d7'
+    'wimpysworld/nothing-but-nix@b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2':
+        ref: 'v12'
+        commit: 'sha1-b2574ec1cf1462bee0a34de0fb6ff11ad3c43cb2'
         owner_id: 39407681
         repo_id: 982902962
         uses:
-            - 'srz-zumix/post-run-action@v3'
+            - 'srz-zumix/post-run-action@42756f7452b9439d0365b7e087b2c364f54209c6'

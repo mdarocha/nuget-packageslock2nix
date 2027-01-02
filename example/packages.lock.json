@@ -16,9 +16,12 @@
       },
       "Autofac": {
         "type": "Direct",
-        "requested": "[9.3.5, )",
-        "resolved": "9.3.5",
-        "contentHash": "4CyvRSCZPlaA+82m4fJfow3VI1EknbiYT2IWj6QC9wypWBo7n4SPFFxOrNWVbI8JUzFfy/S0K1FjA/5yuGawXw=="
+        "requested": "[10.0.0, )",
+        "resolved": "10.0.0",
+        "contentHash": "o1YUD9hhJHVXyZ7M+ykV1/el2yJ/zovowqZdDDeNYxCaF4f/jcrW+a70fDKHtjWbYhfA6CojhoqCVABKTWr2OQ==",
+        "dependencies": {
+          "System.Diagnostics.DiagnosticSource": "11.0.1"
+        }
       },
       "Microsoft.Extensions.Caching.Abstractions": {
         "type": "Transitive",
@@ -56,6 +59,11 @@
         "type": "Transitive",
         "resolved": "13.0.2",
         "contentHash": "R2pZ3B0UjeyHShm9vG+Tu0EBb2lC8b0dFzV9gVn50ofHXh9Smjk6kTn7A/FdAsC8B5cKib1OnGYOXxRBz5XQDg=="
+      },
+      "System.Diagnostics.DiagnosticSource": {
+        "type": "Transitive",
+        "resolved": "11.0.1",
+        "contentHash": "ZoXxzRlqESIeIQTa849ROokip2026g20rvyfA5ogrOmhrxXqn7Sqs8Y2iI2vlVVBxACbKlGmIdxGGeRYlauikA=="
       }
     }
   }
